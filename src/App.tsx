@@ -5,7 +5,7 @@ import { menuItems } from "./data/db";
 import useOrder from "./hooks/useOrder";
 
 function App() {
-  const { addToOrder, order, total } = useOrder();
+  const { addToOrder, order, total, removeFromOrder } = useOrder();
   return (
     <>
       <header className=" bg-teal-400 py-5">
@@ -21,12 +21,12 @@ function App() {
             <Menu key={item.id} item={item} addToOrder={addToOrder} />
           ))}
         </section>
-        <section className="w-1/2">
+        <section className="">
           <h2 className="text-2xl font-bold mb-4">Pedido</h2>
           {order.length === 0 ? (
             <p className="text-gray-500">No hay items en el pedido</p>
           ) : (
-            <Order order={order} />
+            <Order order={order} removeFromOrder={removeFromOrder} />
           )}
         </section>
       </main>

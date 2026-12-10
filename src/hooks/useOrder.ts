@@ -24,8 +24,23 @@ export default function useOrder() {
     }
   };
 
+  const removeFromOrder = (itemId: number) => {
+    const updatedOrder = order.filter((orderItem) => orderItem.id !== itemId);
+
+    setOrder(updatedOrder);
+  };
+  const calculateTotal = () => {
+    const total = order.reduce(
+      (acc, item) => acc + item.price * item.quantity,
+      0,
+    );
+    setTotal(total);
+  };
+
   return {
     addToOrder,
+    removeFromOrder,
+    calculateTotal,
     order,
     total,
   };
