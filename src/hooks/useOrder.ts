@@ -1,9 +1,11 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import type { MenuItem, OrderItem } from "../types";
+import Order from "../components/Order";
 
 export default function useOrder() {
   const [order, setOrder] = useState<OrderItem[]>([]);
   const [total, setTotal] = useState(0);
+  const [tip, setTip] = useState(0);
 
   const addToOrder = (item: MenuItem) => {
     const newOrderItem: OrderItem = { ...item, quantity: 1 }; // Creamos un nuevo objeto OrderItem con cantidad 1
@@ -37,11 +39,17 @@ export default function useOrder() {
     setTotal(total);
   };
 
+  const placeOrder = () => {
+    localStorage.setItem("order_tips_calculator", JSON.stringify(order));
+  };
   return {
     addToOrder,
     removeFromOrder,
     calculateTotal,
     order,
     total,
+    tip,
+    setTip,
+    placeOrder,
   };
 }

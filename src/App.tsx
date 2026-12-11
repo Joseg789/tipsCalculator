@@ -1,11 +1,14 @@
 import "./App.css";
 import Menu from "./components/Menu";
 import Order from "./components/Order";
+import { OrderTotals } from "./components/OrderTotals";
 import { menuItems } from "./data/db";
 import useOrder from "./hooks/useOrder";
+import TipPorcentageForm from "./components/TipPorcentageForm";
 
 function App() {
-  const { addToOrder, order, total, removeFromOrder } = useOrder();
+  const { addToOrder, order, removeFromOrder, tip, setTip, placeOrder } =
+    useOrder();
   return (
     <>
       <header className=" bg-teal-400 py-5">
@@ -23,11 +26,9 @@ function App() {
         </section>
         <section className="">
           <h2 className="text-2xl font-bold mb-4">Pedido</h2>
-          {order.length === 0 ? (
-            <p className="text-gray-500">No hay items en el pedido</p>
-          ) : (
-            <Order order={order} removeFromOrder={removeFromOrder} />
-          )}
+          <Order order={order} removeFromOrder={removeFromOrder} />
+          <TipPorcentageForm setTip={setTip} />
+          <OrderTotals order={order} tip={tip} placeOrder={placeOrder} />
         </section>
       </main>
     </>
